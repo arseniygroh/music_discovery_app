@@ -4,7 +4,14 @@ import { useRef, useEffect, useState } from "react";
 import { usePlaylists } from "@/context/PlaylistsContext";
 
 export default function Player({ track }) {
-  const {isPaused, pauseTrack, resumeTrack, currentTrackList, setCurrentTrackAndPlay} = usePlaylists();
+  const {
+    isPaused,
+    pauseTrack,
+    resumeTrack,
+    currentTrackList,
+    setCurrentTrackAndPlay,
+    setCurrentTrack,
+  } = usePlaylists();
   const playerRef = useRef(null);
   const progressRef = useRef();
   const [progress, setProgress] = useState(0);
@@ -32,7 +39,7 @@ export default function Player({ track }) {
     if (!playerRef.current) return;
     const current = playerRef.current.currentTime;
     const max = playerRef.current.duration;
-    
+
     setCurrentTime(formatTime(current));
     setProgress((current / max) * 100);
   };
@@ -79,10 +86,33 @@ export default function Player({ track }) {
     }
   };
 
+  const handleClose = () => {
+    if (playerRef.current) {
+      playerRef.current.pause();
+      playerRef.current.removeAttribute("src"); 
+      playerRef.current.load();
+    }
+    pauseTrack();
+    setProgress(0);
+    setCurrentTime("0:00");
+    setDuration("0:00");
+    setCurrentTrack(null);
+  };
+
   if (!track) return null;
 
   return (
-    <div className="w-full h-auto py-4 md:h-24 md:py-0 bg-neutral-900 border-t border-neutral-800 flex flex-col md:flex-row items-center justify-between px-6 gap-4 md:gap-0">
+    <div className="w-full h-auto py-4 md:h-24 md:py-0 bg-neutral-900 border-t border-neutral-800 flex flex-col md:flex-row items-center justify-between px-6 gap-4 md:gap-0 relative">
+      <button
+        onClick={handleClose}
+        className="absolute top-2 right-2 md:static md:order-last w-7 h-7 flex items-center justify-center text-neutral-500 hover:text-white transition-colors shrink-0"
+        aria-label="Close player"
+      >
+        <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="w-4 h-4">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
       <div className="flex flex-col min-[468px]:flex-row items-center gap-4 w-full justify-center md:justify-start">
         <img
           src={track.artworkUrl60}
