@@ -214,14 +214,6 @@ The `StatefulButton` component manages a 5-step lifecycle (idle, hover/focus, lo
   - The error shake uses a custom keyframe array `[0, -8, 8, -6, 6, 0]` over `0.4s`.
 - **Accessibility:** the shake animation is wrapped in a `useReducedMotion` check. If a user prefers reduced motion, the shake is disabled, but the red color and "Failed" text swap still happen — feedback is never removed, only the motion is.
 
-## How AI tools built this
-
-I used Claude and Gemini throughout this project as a pair programmer, mainly for code review, debugging, and unblocking myself on infrastructure I hadn't set up before. Being honest about what that actually looked like:
-
-- **Debugging real errors, iteratively.** A lot of this project involved pasting actual error messages and stack traces and working through them one at a time — CORS failures, a missing `dotenv` call that made an environment variable check throw and silently break CORS for every origin, a malformed GitHub Actions YAML file where one misplaced space made GitHub stop recognizing the workflow entirely, and API version mismatches after upgrading the Vercel AI SDK, where the shape of `tool()` and `useChat()` had changed between versions.
-- **Explaining unfamiliar territory.** Things like how `position: fixed` behaves relative to a transformed ancestor, why `npm ci` is stricter than `npm install`, and how GitHub Actions minutes/concurrency limits work were all explained rather than just fixed for me, so I understood the underlying reason and not just the patch. Also, AI helped me with Next.js integration and deployment in production using Vercel for frontend and Render for backend.
-- **3D experince and Shaders.** AI helped structure the initial GLSL fragment shader logic and the React Three Fiber `useFrame` loops, allowing me to focus on mathematically remixing the outputs and optimizing the model loading pipeline. Also, it helped me with 3D casette rendering which starts moving a song is being played and it is configurable, you can choose a color for you cassete.
-
 ## Reflection
 
 **What was hardest?** Syncing the real-time WebSocket events (socket.io) with React's strict state lifecycle. Ensuring that a playlist update broadcasted by User A didn't overwrite a concurrent edit by User B required careful state merging and event handling. Also, making 3D experience and Shaders which requires strong foundation in `Three.js` library.
