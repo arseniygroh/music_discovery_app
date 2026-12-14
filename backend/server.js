@@ -13,7 +13,6 @@ app.use(express.json());
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
-  "http://localhost:3000",
   /^https:\/\/flyrank-capstone-.*-arseniygrohs-projects\.vercel\.app$/,
 ].filter(Boolean);
 
@@ -59,7 +58,7 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 5000;
 const DB_PATH = path.join(__dirname, "data/users.json");
 const PLAYLISTS_DB = path.join(__dirname, "data/playlists.json");
-const JWT_SECRET = "super_secret_key"; 
+const JWT_SECRET = process.env.JWT_SECRET; 
 const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/
 const passwordPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[A-Za-z\d@$!%*?&]{8,}$/
 
